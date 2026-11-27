@@ -1,0 +1,5 @@
+- [ ] Build TraceMitra workspace screens and responsive navigation.
+- [ ] Implement bounded Python analysis, execution tracing, and dependency insights.
+- [ ] Persist and manage analysis history in browser-local SQLite.
+- [ ] Add analyzer tests and setup/limitations documentation.
+- [ ] Verify desktop/mobile preview, review diagnostics, and commit changes.
