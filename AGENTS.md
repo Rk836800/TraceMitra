@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## TraceMitra runtime boundary
+- Run user-submitted Python in a bounded browser WebAssembly worker and keep analysis history in browser-local SQLite, because the deployed app runs on an edge runtime and must not execute user code on its server.

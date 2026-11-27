@@ -10,33 +10,73 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DebuggerRouteImport } from './routes/debugger'
+import { Route as DependenciesRouteImport } from './routes/dependencies'
+import { Route as HistoryRouteImport } from './routes/history'
+import { Route as TracerRouteImport } from './routes/tracer'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DebuggerRoute = DebuggerRouteImport.update({
+  id: '/debugger',
+  path: '/debugger',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DependenciesRoute = DependenciesRouteImport.update({
+  id: '/dependencies',
+  path: '/dependencies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HistoryRoute = HistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TracerRoute = TracerRouteImport.update({
+  id: '/tracer',
+  path: '/tracer',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/debugger': typeof DebuggerRoute
+  '/dependencies': typeof DependenciesRoute
+  '/history': typeof HistoryRoute
+  '/tracer': typeof TracerRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/debugger': typeof DebuggerRoute
+  '/dependencies': typeof DependenciesRoute
+  '/history': typeof HistoryRoute
+  '/tracer': typeof TracerRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/debugger': typeof DebuggerRoute
+  '/dependencies': typeof DependenciesRoute
+  '/history': typeof HistoryRoute
+  '/tracer': typeof TracerRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/debugger' | '/dependencies' | '/history' | '/tracer'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/debugger' | '/dependencies' | '/history' | '/tracer'
+  id: '__root__' | '/' | '/debugger' | '/dependencies' | '/history' | '/tracer'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DebuggerRoute: typeof DebuggerRoute
+  DependenciesRoute: typeof DependenciesRoute
+  HistoryRoute: typeof HistoryRoute
+  TracerRoute: typeof TracerRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +88,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/debugger': {
+      id: '/debugger'
+      path: '/debugger'
+      fullPath: '/debugger'
+      preLoaderRoute: typeof DebuggerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dependencies': {
+      id: '/dependencies'
+      path: '/dependencies'
+      fullPath: '/dependencies'
+      preLoaderRoute: typeof DependenciesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/history': {
+      id: '/history'
+      path: '/history'
+      fullPath: '/history'
+      preLoaderRoute: typeof HistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tracer': {
+      id: '/tracer'
+      path: '/tracer'
+      fullPath: '/tracer'
+      preLoaderRoute: typeof TracerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DebuggerRoute: DebuggerRoute,
+  DependenciesRoute: DependenciesRoute,
+  HistoryRoute: HistoryRoute,
+  TracerRoute: TracerRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
