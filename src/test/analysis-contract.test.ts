@@ -10,6 +10,7 @@ function issueResult(kind: string): AnalysisResult {
     issues: [{ kind, message: "example", explanation: "example", suggestion: "fallback", line: 1 }],
     steps: [],
     functions: [],
+    topLevelCalls: [],
     imports: [],
     output: "",
     elapsedMs: 0,

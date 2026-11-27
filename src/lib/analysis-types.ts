@@ -30,6 +30,7 @@ export interface AnalysisResult {
   issues: AnalysisIssue[];
   steps: TraceStep[];
   functions: FunctionInfo[];
+  topLevelCalls: string[];
   imports: ImportInfo[];
   output: string;
   elapsedMs: number;

@@ -469,7 +469,11 @@ function TracerPage() {
 function DependenciesPage() {
   const { result, runAnalysis, isAnalyzing, runtimeStatus } = useTraceMitra();
   const functionNames = useMemo(() => new Set(result?.functions.map((item) => item.name) ?? []), [result]);
-  const edges = (result?.functions ?? []).flatMap((item) => item.calls.filter((call) => functionNames.has(call)).map((call) => ({ from: item.name, to: call })));
+  const topLevelCalls = (result?.topLevelCalls ?? []).filter((call) => functionNames.has(call));
+  const edges = [
+    ...topLevelCalls.map((call) => ({ from: "Program", to: call })),
+    ...(result?.functions ?? []).flatMap((item) => item.calls.filter((call) => functionNames.has(call)).map((call) => ({ from: item.name, to: call }))),
+  ];
   return (
     <>
       <PageHeading eyebrow="PROGRAM STRUCTURE" title="Function dependencies" description="Inspect function definitions, direct calls, and imported modules in the current code." action={<Button className="tm-primary-button" onClick={() => void runAnalysis()} disabled={isAnalyzing || runtimeStatus !== "ready"}><Activity size={15} />Refresh analysis</Button>} />
@@ -479,7 +483,7 @@ function DependenciesPage() {
       ) : (
         <div className="tm-dependency-grid">
           <section className="tm-section-block tm-dependency-block"><div className="tm-section-heading-row"><div><h2>Functions</h2><p>Definitions found in this source</p></div></div>
-            {result.functions.length ? <div className="tm-function-list">{result.functions.map((item) => <div className="tm-function-row" key={`${item.name}-${item.line}`}><span className="tm-function-icon"><Braces size={15} /></span><div><strong>{item.name}()</strong><small>Line {item.line}</small></div><div className="tm-function-calls">{item.calls.filter((call) => functionNames.has(call)).length ? item.calls.filter((call) => functionNames.has(call)).map((call) => <span key={call}><ArrowRight size={12} />{call}()</span>) : <span className="tm-no-calls">No direct function calls</span>}</div></div>)}</div> : <div className="tm-empty-relation">No function definitions were found in this analysis.</div>}
+            {result.functions.length ? <div className="tm-function-list">{topLevelCalls.length > 0 && <div className="tm-function-row"><span className="tm-function-icon"><Code2 size={15} /></span><div><strong>Program</strong><small>Top-level entry</small></div><div className="tm-function-calls">{topLevelCalls.map((call) => <span key={call}><ArrowRight size={12} />{call}()</span>)}</div></div>}{result.functions.map((item) => <div className="tm-function-row" key={`${item.name}-${item.line}`}><span className="tm-function-icon"><Braces size={15} /></span><div><strong>{item.name}()</strong><small>Line {item.line}</small></div><div className="tm-function-calls">{item.calls.filter((call) => functionNames.has(call)).length ? item.calls.filter((call) => functionNames.has(call)).map((call) => <span key={call}><ArrowRight size={12} />{call}()</span>) : <span className="tm-no-calls">No direct function calls</span>}</div></div>)}</div> : <div className="tm-empty-relation">No function definitions were found in this analysis.</div>}
           </section>
           <section className="tm-section-block tm-dependency-block"><div className="tm-section-heading-row"><div><h2>Imports</h2><p>Module references found in source</p></div></div>
             {result.imports.length ? <div className="tm-import-list">{result.imports.map((item, index) => <div className="tm-import-row" key={`${item.module}-${item.line}-${index}`}><span className="tm-import-icon"><Database size={15} /></span><code>{item.module}</code><span>Line {item.line}</span></div>)}</div> : <div className="tm-empty-relation">No import statements were found.</div>}

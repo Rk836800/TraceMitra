@@ -41,6 +41,7 @@ output_parts = []
 steps = []
 issues = []
 functions = []
+top_level_calls = []
 imports = []
 filename = "<tracemitra>"
 safe_nodes = {
@@ -61,6 +62,7 @@ def fail(kind, message, explanation, suggestion, line=None, status="error"):
                     "suggestion": suggestion, "line": line}],
         "steps": steps,
         "functions": functions,
+        "topLevelCalls": top_level_calls,
         "imports": imports,
         "output": "".join(output_parts)[:${MAX_OUTPUT_CHARACTERS}],
     }
@@ -95,6 +97,11 @@ else:
                             if isinstance(child, ast.Call) and isinstance(child.func, ast.Name)
                             and child.func.id in defined_names})
             functions.append({"name": node.name, "line": node.lineno, "calls": calls})
+        top_level_calls = sorted({child.func.id for statement in tree.body
+                                  if not isinstance(statement, ast.FunctionDef)
+                                  for child in ast.walk(statement)
+                                  if isinstance(child, ast.Call) and isinstance(child.func, ast.Name)
+                                  and child.func.id in defined_names})
 
         def reject(reason):
             raise SandboxLimitError(reason)
@@ -264,7 +271,7 @@ else:
             else:
                 result = {
                     "status": "clean", "issues": [], "steps": steps,
-                    "functions": functions, "imports": imports,
+                    "functions": functions, "topLevelCalls": top_level_calls, "imports": imports,
                     "output": "".join(output_parts)[:${MAX_OUTPUT_CHARACTERS}],
                 }
             finally:
